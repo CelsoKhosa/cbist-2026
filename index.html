@@ -142,7 +142,7 @@ header.top .logo{width:46px;height:46px}
       <img class="logo" src="logo.png" alt="Craques da Boca" width="76" height="76" onerror="this.hidden=true">
       <div class="tx">
       <h1>CBIST <span>2026</span></h1>
-      <p id="sub">Craques da Boca International Summer Tournament · 10.ª edição · Maputo, 3–5 Dez 2026</p>
+      <p id="sub">Craques da Boca International Summer Tournament · 10.ª edição · Maputo, 2–5 Dez 2026</p>
       </div>
     </div>
     <div class="meta"><span class="pulse" id="pulse"><i></i><span id="upd">A carregar…</span></span><span id="auto"></span><span id="conta"></span></div>
@@ -176,10 +176,10 @@ const prazoTxt = (lang, longo) => { const [, mo, d] = PRAZO_ISO.slice(0,10).spli
   const l = {pt:["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"], en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
   return !longo ? `${+d} ${c[lang][i]}` : (lang === "en" ? `${+d} ${l.en[i]}` : `${+d} de ${l.pt[i]}`); };
 const L = {
-  pt: { sub:"Craques da Boca International Summer Tournament · 10.ª edição · Maputo, 3–5 Dez 2026",
+  pt: { sub:"Craques da Boca International Summer Tournament · 10.ª edição · Maputo, 2–5 Dez 2026",
     tabs:{jogos:"Jogos", class:"Classificação", lideres:"Marcadores", equipas:"Equipas", historia:"História"}, todas:"Todas",
     hist:"A nossa história →", partilhar:"Partilhar", copiado:"Copiado — cole no WhatsApp",
-    faltam:(n)=>n === 1 ? "Falta 1 dia" : `Faltam ${n} dias`, diaN:(n)=>`Dia ${n} de 3`, vs:"vs", per:(n)=>`${n}.º período`,
+    faltam:(n)=>n === 1 ? "Falta 1 dia" : `Faltam ${n} dias`, diaN:(n)=>`Dia ${n} de 4`, vs:"vs", per:(n)=>`${n}.º período`,
     carregando:"A carregar…", act:(h)=>`Actualizado às ${h}`, auto:`Actualiza sozinho a cada ${REFRESH_S} s`, falha:"Sem ligação — a mostrar os últimos dados",
     demo:"Demonstração com dados de exemplo: jogos, resultados e jogadores são fictícios. As equipas são as da lista de confirmações de 6 Out.",
     aoVivo:"Ao vivo", final:"Final", agendado:"Agendado", adiado:"Adiado", cancelado:"Cancelado", porMarcar:"Data por marcar",
@@ -199,10 +199,10 @@ const L = {
     catSemPontos:"Ainda sem pontos registados nesta categoria.",
     rodape:"Associação Craques da Boca · Resultados oficiais da mesa · WhatsApp +258 84 787 4692", insc:`Inscrever uma equipa (até ${prazoTxt("pt")}) →`,
     dias:["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], meses:["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"]},
-  en: { sub:"Craques da Boca International Summer Tournament · 10th edition · Maputo, 3–5 Dec 2026",
+  en: { sub:"Craques da Boca International Summer Tournament · 10th edition · Maputo, 2–5 Dec 2026",
     tabs:{jogos:"Games", class:"Standings", lideres:"Scorers", equipas:"Teams", historia:"History"}, todas:"All",
     hist:"Our story →", partilhar:"Share", copiado:"Copied — paste it in WhatsApp",
-    faltam:(n)=>n === 1 ? "1 day to go" : `${n} days to go`, diaN:(n)=>`Day ${n} of 3`, vs:"vs", per:(n)=>`Q${n}`,
+    faltam:(n)=>n === 1 ? "1 day to go" : `${n} days to go`, diaN:(n)=>`Day ${n} of 4`, vs:"vs", per:(n)=>`Q${n}`,
     carregando:"Loading…", act:(h)=>`Updated at ${h}`, auto:`Refreshes every ${REFRESH_S} s`, falha:"No connection — showing the last data",
     demo:"Demo with sample data: games, scores and players are fictional. Teams are those on the 6 Oct confirmation list.",
     aoVivo:"Live", final:"Final", agendado:"Scheduled", adiado:"Postponed", cancelado:"Cancelled", porMarcar:"Date to be set",
@@ -229,7 +229,7 @@ const TABS = ["jogos","class","lideres","equipas","historia"];
 if (TABS.includes(location.hash.slice(1))) TAB = location.hash.slice(1);
 const HIST = window.CBIST_HISTORIA || null;
 const PAGINA = location.href.split("#")[0].split("?")[0];
-const INICIO = new Date("2026-12-03T00:00:00+02:00"), PRAZO = new Date(PRAZO_ISO);
+const INICIO = new Date("2026-12-02T00:00:00+02:00"), PRAZO = new Date(PRAZO_ISO);
 const t = () => L[LANG];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const n0 = v => (v === "" || v === null || v === undefined) ? null : Number(v);
@@ -425,7 +425,7 @@ function contagem(){
   const x = t(), agora = new Date(), dia = 864e5;
   if (agora < INICIO) return x.faltam(Math.ceil((INICIO - agora) / dia));
   const n = Math.floor((agora - INICIO) / dia) + 1;
-  return n <= 3 ? x.diaN(n) : "";
+  return n <= 4 ? x.diaN(n) : "";
 }
 let HERO = null;
 function desenhar(){

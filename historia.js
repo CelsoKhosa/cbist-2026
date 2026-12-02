@@ -38,6 +38,10 @@ const DADOS = {
   // ano/ed = de quando é a foto; pt/en = legenda curta (aparece ao lado do ano).
   capa: [
     {id: "c0", foto: "maputo-baia", foco: "50% 78%", ano: "", ed: "", pt: "Maputo vista da Katembe · Foto: Claus Wonnemann, CC BY-SA 4.0 (recortada)", en: "Maputo seen from Katembe · Photo: Claus Wonnemann, CC BY-SA 4.0 (cropped)"},
+    {id: "c26a", foto: "cbist26-mozal-craques-m35", foco: "50% 42%", ano: "2026", ed: 10, pt: "Mozal Players e Craques da Boca (M+35) · Desportivo, 2 Dez · Foto: Gabriel Cumba", en: "Mozal Players and Craques da Boca (M+35) · Desportivo, 2 Dec · Photo: Gabriel Cumba"},
+    {id: "c26b", foto: "cbist26-mozal-mahotas-m40", foco: "50% 38%", ano: "2026", ed: 10, pt: "Mozal Players e Mahotas (M+40) · Estrela Vermelha, 2 Dez · Foto: Gabriel Cumba", en: "Mozal Players and Mahotas (M+40) · Estrela Vermelha, 2 Dec · Photo: Gabriel Cumba"},
+    {id: "c26c", foto: "cbist26-mozal-players-m40", foco: "50% 40%", ano: "2026", ed: 10, pt: "Mozal Players (M+40) · Foto: Gabriel Cumba", en: "Mozal Players (M+40) · Photo: Gabriel Cumba"},
+    {id: "c26d", foto: "cbist26-mahotas-m40", foco: "50% 34%", ano: "2026", ed: 10, pt: "Mahotas (M+40) · Foto: Gabriel Cumba", en: "Mahotas (M+40) · Photo: Gabriel Cumba"},
     {id: "c1", foto: "", foco: "50% 40%", ano: "", ed: 1,  pt: "O início", en: "Where it all began",
      vaga: {pt: "A primeira equipa ou os fundadores dos Craques da Boca, na 1.ª edição. Horizontal.",
             en: "The first Craques da Boca team or the founders, at the 1st edition. Landscape."}},
