@@ -326,7 +326,7 @@ function desempatar(g, jogos, S, nome, emp){
     if (run.length === 1) out.push(run[0]);
     else if (run.length < g.length) out.push(...desempatar(run, jogos, S, nome, emp));
     else { const r = run.sort((x,y) => (difG(S,y) - difG(S,x)) || nome(x).localeCompare(nome(y)));
-      for (let q = 1; q < r.length; q++) if (difG(S, r[q]) === difG(S, r[q-1])) { emp.add(r[q]); emp.add(r[q-1]); }
+      for (let q = 1; q < r.length; q++) if (S[r[q]].j && S[r[q-1]].j && difG(S, r[q]) === difG(S, r[q-1])) { emp.add(r[q]); emp.add(r[q-1]); }
       out.push(...r); }
     i = k; }
   return out;
