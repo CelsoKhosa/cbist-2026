@@ -1,5 +1,6 @@
 /* =====================================================================
    CBIST — A NOSSA HISTÓRIA  ·  fundos fotográficos da Central e da Inscrição
+   Versão 2.4 (04/12/2026): +5 fotografias no cabeçalho e +11 na galeria (Gabriel Cumba e grupo WhatsApp do torneio).
    Versão 2.3 (26/11/2026): fotografia de Maputo nos cabeçalhos, cartazes oficiais e equipa anfitriã na galeria;
    ilustrações sem etiqueta visível (etiqueta: false)
 
@@ -42,6 +43,11 @@ const DADOS = {
     {id: "c26b", foto: "cbist26-mozal-mahotas-m40", foco: "50% 38%", ano: "2026", ed: 10, pt: "Mozal Players e Mahotas (M+40) · Estrela Vermelha, 2 Dez · Foto: Gabriel Cumba", en: "Mozal Players and Mahotas (M+40) · Estrela Vermelha, 2 Dec · Photo: Gabriel Cumba"},
     {id: "c26c", foto: "cbist26-mozal-players-m40", foco: "50% 40%", ano: "2026", ed: 10, pt: "Mozal Players (M+40) · Foto: Gabriel Cumba", en: "Mozal Players (M+40) · Photo: Gabriel Cumba"},
     {id: "c26d", foto: "cbist26-mahotas-m40", foco: "50% 34%", ano: "2026", ed: 10, pt: "Mahotas (M+40) · Foto: Gabriel Cumba", en: "Mahotas (M+40) · Photo: Gabriel Cumba"},
+    {id: "c26e", foto: "cbist26-maluti-craques-m40", foco: "50% 55%", ano: "2026", ed: 10, pt: "Maluti Dinosaurs (Lesoto) e Craques da Boca (M+40) · Desportivo, 4 Dez", en: "Maluti Dinosaurs (Lesotho) and Craques da Boca (M+40) · Desportivo, 4 Dec"},
+    {id: "c26f", foto: "cbist26-divas-amigas-f50", foco: "50% 55%", ano: "2026", ed: 10, pt: "Divas do Cesto e Amigas de Maputo (F+50) · Estrela Vermelha, 2 Dez · Foto: Gabriel Cumba", en: "Divas do Cesto and Amigas de Maputo (F+50) · Estrela Vermelha, 2 Dec · Photo: Gabriel Cumba"},
+    {id: "c26g", foto: "cbist26-craques-inss-m35", foco: "50% 45%", ano: "2026", ed: 10, pt: "Craques da Boca e INSS (M+35) · Escola da Polana, 3 Dez · Foto: Gabriel Cumba", en: "Craques da Boca and INSS (M+35) · Escola da Polana, 3 Dec · Photo: Gabriel Cumba"},
+    {id: "c26h", foto: "cbist26-mentality-young-legends-m40", foco: "50% 45%", ano: "2026", ed: 10, pt: "Mentality e Young Legends (M+40) · Escola da Polana, 3 Dez · Foto: Gabriel Cumba", en: "Mentality and Young Legends (M+40) · Escola da Polana, 3 Dec · Photo: Gabriel Cumba"},
+    {id: "c26i", foto: "cbist26-colegas-m40", foco: "50% 40%", ano: "2026", ed: 10, pt: "Colegas (M+40) · Desportivo, 2 Dez", en: "Colegas (M+40) · Desportivo, 2 Dec"},
     {id: "c1", foto: "", foco: "50% 40%", ano: "", ed: 1,  pt: "O início", en: "Where it all began",
      vaga: {pt: "A primeira equipa ou os fundadores dos Craques da Boca, na 1.ª edição. Horizontal.",
             en: "The first Craques da Boca team or the founders, at the 1st edition. Landscape."}},
@@ -125,7 +131,18 @@ const DADOS = {
     {foto: "cartaz-2026",             ano: "2026", pt: "Cartaz oficial da 10.ª edição", en: "Official poster of the 10th edition"},
     {foto: "equipas-femininas-2026",  ano: "2026", pt: "Equipas femininas confirmadas", en: "Women's teams confirmed"},
     {foto: "equipas-masculinas-2026", ano: "2026", pt: "Equipas masculinas confirmadas", en: "Men's teams confirmed"},
-    {foto: "craques-da-boca-2026",    ano: "2026", pt: "Os Craques da Boca em Luanda", en: "Craques da Boca in Luanda"}
+    {foto: "craques-da-boca-2026",    ano: "2026", pt: "Os Craques da Boca em Luanda", en: "Craques da Boca in Luanda"},
+    {foto: "cbist26-maluti-craques-m40",          ano: "2026", pt: "Maluti Dinosaurs (Lesoto) e Craques da Boca (M+40) · 4 Dez", en: "Maluti Dinosaurs (Lesotho) and Craques da Boca (M+40) · 4 Dec"},
+    {foto: "cbist26-divas-amigas-f50",            ano: "2026", pt: "Divas do Cesto e Amigas de Maputo (F+50) · 2 Dez · Foto: Gabriel Cumba", en: "Divas do Cesto and Amigas de Maputo (F+50) · 2 Dec · Photo: Gabriel Cumba"},
+    {foto: "cbist26-f50-equipa-vermelha",         ano: "2026", pt: "F+50 · Estrela Vermelha, 2 Dez · Foto: Gabriel Cumba", en: "F+50 · Estrela Vermelha, 2 Dec · Photo: Gabriel Cumba"},
+    {foto: "cbist26-f50-equipa-amarela",          ano: "2026", pt: "F+50 · Estrela Vermelha, 2 Dez · Foto: Gabriel Cumba", en: "F+50 · Estrela Vermelha, 2 Dec · Photo: Gabriel Cumba"},
+    {foto: "cbist26-craques-inss-m35",            ano: "2026", pt: "Craques da Boca e INSS (M+35) · 3 Dez · Foto: Gabriel Cumba", en: "Craques da Boca and INSS (M+35) · 3 Dec · Photo: Gabriel Cumba"},
+    {foto: "cbist26-mentality-young-legends-m40", ano: "2026", pt: "Mentality e Young Legends (M+40) · 3 Dez · Foto: Gabriel Cumba", en: "Mentality and Young Legends (M+40) · 3 Dec · Photo: Gabriel Cumba"},
+    {foto: "cbist26-mentality-m40",               ano: "2026", pt: "Mentality (M+40) · Escola da Polana, 3 Dez", en: "Mentality (M+40) · Escola da Polana, 3 Dec"},
+    {foto: "cbist26-colegas-m40",                 ano: "2026", pt: "Colegas (M+40) · Desportivo, 2 Dez", en: "Colegas (M+40) · Desportivo, 2 Dec"},
+    {foto: "cbist26-retrato-equipa-1",            ano: "2026", pt: "Retratos oficiais das equipas · 10.ª edição", en: "Official team portraits · 10th edition"},
+    {foto: "cbist26-retrato-equipa-2",            ano: "2026", pt: "Retratos oficiais das equipas · 10.ª edição", en: "Official team portraits · 10th edition"},
+    {foto: "cbist26-retrato-equipa-3",            ano: "2026", pt: "Retratos oficiais das equipas · 10.ª edição", en: "Official team portraits · 10th edition"}
   ],
 
   // Lendas: quem marcou o torneio (fundadores, presentes em todas as edições, …)
