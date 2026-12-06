@@ -185,7 +185,7 @@ const L = {
     faltam:(n)=>n === 1 ? "Falta 1 dia" : `Faltam ${n} dias`, diaN:(n)=>`Dia ${n} de 4`, vs:"vs", per:(n)=>`${n}.º período`,
     carregando:"A carregar…", act:(h)=>`Actualizado às ${h}`, auto:`Actualiza sozinho a cada ${REFRESH_S} s`, falha:"Sem ligação — a mostrar os últimos dados",
     demo:"Demonstração com dados de exemplo: jogos, resultados e jogadores são fictícios. As equipas são as da lista de confirmações de 6 Out.",
-    aoVivo:"Ao vivo", final:"Final", agendado:"Agendado", adiado:"Adiado", cancelado:"Cancelado", porMarcar:"Data por marcar",
+    aoVivo:"Ao vivo", final:"Final", resFinal:"Resultado final", agendado:"Agendado", adiado:"Adiado", cancelado:"Cancelado", porMarcar:"Data por marcar",
     semJogos:`Ainda não há jogos marcados. O calendário sai depois do fecho das inscrições (${prazoTxt("pt")}).`,
     q:["1.º","2.º","3.º","4.º","Prol."], campo:"Campo",
     grupo:"Grupo", fase:{"Grupos":"Fase regular","Quartos-de-final":"Quartos-de-final","Meia-final":"Meia-final","3.º lugar":"3.º lugar","Final":"Final"},
@@ -211,7 +211,7 @@ const L = {
     faltam:(n)=>n === 1 ? "1 day to go" : `${n} days to go`, diaN:(n)=>`Day ${n} of 4`, vs:"vs", per:(n)=>`Q${n}`,
     carregando:"Loading…", act:(h)=>`Updated at ${h}`, auto:`Refreshes every ${REFRESH_S} s`, falha:"No connection — showing the last data",
     demo:"Demo with sample data: games, scores and players are fictional. Teams are those on the 6 Oct confirmation list.",
-    aoVivo:"Live", final:"Final", agendado:"Scheduled", adiado:"Postponed", cancelado:"Cancelled", porMarcar:"Date to be set",
+    aoVivo:"Live", final:"Final", resFinal:"Full time", agendado:"Scheduled", adiado:"Postponed", cancelado:"Cancelled", porMarcar:"Date to be set",
     semJogos:`No games scheduled yet. The schedule comes out after registration closes (${prazoTxt("en")}).`,
     q:["Q1","Q2","Q3","Q4","OT"], campo:"Court",
     grupo:"Group", fase:{"Grupos":"Regular stage","Quartos-de-final":"Quarter-final","Meia-final":"Semi-final","3.º lugar":"3rd place","Final":"Final"},
@@ -347,7 +347,8 @@ function fmtDia(iso){ if (!iso) return t().porMarcar; const d = new Date(iso + "
   return `${t().dias[d.getDay()]} ${d.getDate()} ${t().meses[d.getMonth()]}`; }
 function pillEstado(g){
   const f = falta(g); if (f) return `<span class="pill fin">${f[1] === "fc" ? t().fc : t().aband}</span>`;
-  const m = {"Ao vivo":["live",t().aoVivo],"Final":["fin",t().final],"Adiado":["",t().adiado],"Cancelado":["",t().cancelado]}[g.estado];
+  if (g.estado === "Final") return "";   // jogo terminado: o resultado basta (evita confusão com a fase «Final»)
+  const m = {"Ao vivo":["live",t().aoVivo],"Adiado":["",t().adiado],"Cancelado":["",t().cancelado]}[g.estado];
   return m ? `<span class="pill ${m[0]}">${m[1]}</span>` : `<span class="pill">${esc(g.hora || "—")}</span>`;
 }
 function cartao(g, semCat){
@@ -357,7 +358,7 @@ function cartao(g, semCat){
   const fase = faseTxt(g, t());
   return `<article class="g ${g.estado === "Ao vivo" ? "live" : ""}">
     <div class="hd"><span>${semCat ? "" : `<span class="pill cat">${esc(catNome(g.cat))}</span> `}${esc(fase)}</span>
-      <span>${g.hora && g.estado !== "Agendado" ? esc(g.hora) + " · " : ""}${g.campo ? esc(t().campo + " " + g.campo) + " · " : ""}${pillEstado(g)}</span></div>
+      <span>${[g.hora && g.estado !== "Agendado" ? esc(g.hora) : "", g.campo ? esc(t().campo + " " + g.campo) : ""].filter(Boolean).join(" · ")}${pillEstado(g) ? " · " + pillEstado(g) : ""}</span></div>
     <div class="teams">
       <div class="t ${(fim && tc < tf) || (f && f[0] === "casa") ? "lose" : ""}"><span class="nm">${esc(g.casaNome)}</span><span class="sc">${tem ? tc : ""}</span></div>
       <div class="t ${(fim && tf < tc) || (f && f[0] === "fora") ? "lose" : ""}"><span class="nm">${esc(g.foraNome)}</span><span class="sc">${tem ? tf : ""}</span></div>
@@ -460,7 +461,7 @@ function textoJogo(g){
   const cab = [catNome(g.cat), fase].filter(Boolean).join(" · ");
   let est = "";
   if (f) est = (f[1] === "fc" ? x.fcTxt : x.abTxt)(f[0] === "casa" ? g.casaNome : g.foraNome);
-  else if (g.estado === "Final") est = x.final;
+  else if (g.estado === "Final") est = x.resFinal;
   else if (g.estado === "Ao vivo") { const q = (g.pc||[]).filter((v,i) => v !== "" || (g.pf||[])[i] !== "").length; est = `🔴 ${x.aoVivo}${q ? " · " + x.per(q) : ""}`; }
   else est = [fmtDia(g.data), g.hora, g.campo ? `${x.campo} ${g.campo}` : ""].filter(Boolean).join(" · ");
   const linha = tem && g.estado !== "Agendado" ? `${g.casaNome} ${tc}–${tf} ${g.foraNome}` : `${g.casaNome} ${x.vs} ${g.foraNome}`;
