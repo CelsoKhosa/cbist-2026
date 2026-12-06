@@ -70,6 +70,9 @@ h2.sec{margin:0;font:700 22px/1.1 var(--font-display);letter-spacing:.06em;text-
 .empty.mini{padding:10px 14px;font-size:14px;border-style:dashed}
 h3.dia{margin:4px 0 0;font:600 14px/1 var(--font-display);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
 h3.dia.vivo{color:var(--live)}
+h3.etapa{margin:10px 0 0;padding:6px 10px;border-left:4px solid var(--accent,#f5b400);font:700 15px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--accent,#f5b400) 12%,transparent);border-radius:4px}
+.camp{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#f5b400,#ff8a00);color:#1a1000;font:700 16px/1.2 var(--font-display)}
+.camp span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}.camp b{font-size:18px}
 .row button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-left:6px;vertical-align:2px}
 h2.sec small{font:500 14px/1 var(--font-body);letter-spacing:0;text-transform:none;color:var(--muted)}
 .games{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
@@ -185,7 +188,8 @@ const L = {
     aoVivo:"Ao vivo", final:"Final", agendado:"Agendado", adiado:"Adiado", cancelado:"Cancelado", porMarcar:"Data por marcar",
     semJogos:`Ainda não há jogos marcados. O calendário sai depois do fecho das inscrições (${prazoTxt("pt")}).`,
     q:["1.º","2.º","3.º","4.º","Prol."], campo:"Campo",
-    grupo:"Grupo", fase:{"Grupos":"Fase de grupos","Quartos-de-final":"Quartos-de-final","Meia-final":"Meia-final","3.º lugar":"3.º lugar","Final":"Final"},
+    grupo:"Grupo", fase:{"Grupos":"Fase regular","Quartos-de-final":"Quartos-de-final","Meia-final":"Meia-final","3.º lugar":"3.º lugar","Final":"Final"},
+    etapa:{"Final":"Final","Meia-final":"Meias-finais","Grupos":"Fase regular"}, campeao:"Campeão", campeas:"Campeãs", faseFinal:"Fase final", fimTorneio:"Torneio terminado",
     cab:{pos:"#", eq:"Equipa", j:"J", v:"V", d:"D", pts:"Pts", pm:"PM", ps:"PS", dif:"Dif"},
     critClass:"Vitória 2 pontos, derrota 1, falta de comparência ou abandono 0. Desempate: 1.º jogo(s) entre as equipas empatadas; 2.º cesto-average (diferença de pontos) nesses jogos; 3.º cesto-average em todo o torneio — Regulamento Geral CBIST 2026, Art. 9.º e 10.º",
     fc:"F.C.", aband:"Abandono", fcTxt:(n)=>`Falta de comparência: ${n}`, abTxt:(n)=>`Abandono de jogo: ${n}`,
@@ -210,7 +214,8 @@ const L = {
     aoVivo:"Live", final:"Final", agendado:"Scheduled", adiado:"Postponed", cancelado:"Cancelled", porMarcar:"Date to be set",
     semJogos:`No games scheduled yet. The schedule comes out after registration closes (${prazoTxt("en")}).`,
     q:["Q1","Q2","Q3","Q4","OT"], campo:"Court",
-    grupo:"Group", fase:{"Grupos":"Group stage","Quartos-de-final":"Quarter-final","Meia-final":"Semi-final","3.º lugar":"3rd place","Final":"Final"},
+    grupo:"Group", fase:{"Grupos":"Regular stage","Quartos-de-final":"Quarter-final","Meia-final":"Semi-final","3.º lugar":"3rd place","Final":"Final"},
+    etapa:{"Final":"Final","Meia-final":"Semi-finals","Grupos":"Regular stage"}, campeao:"Champions", campeas:"Champions", faseFinal:"Final stage", fimTorneio:"Tournament over",
     cab:{pos:"#", eq:"Team", j:"GP", v:"W", d:"L", pts:"Pts", pm:"PF", ps:"PA", dif:"Diff"},
     critClass:"Win 2 points, loss 1, forfeit or abandoned game 0. Tie-breaks: 1st game(s) between the tied teams; 2nd points difference in those games; 3rd points difference over the whole tournament — CBIST 2026 General Rules, Art. 9 and 10.",
     fc:"Forfeit", aband:"Abandoned", fcTxt:(n)=>`Forfeit: ${n}`, abTxt:(n)=>`Game abandoned: ${n}`,
@@ -289,6 +294,11 @@ const catLongo = c => { const n = (DATA && DATA.categorias && DATA.categorias[c]
   return LANG === "en" ? n.replace(/^Masculino/, "Men").replace(/^Feminino/, "Women") : n; };
 const catHead = (c, extra) => `<h2 class="sec cath"><span class="ctag">${esc(catNome(c))}</span><span class="cn">${esc(catLongo(c))}</span>${extra ? ` <small>${extra}</small>` : ""}</h2>`;
 const cats = () => ORDEM_CAT.filter(c => !DATA.categorias || DATA.categorias[c] || DATA.equipas.some(e => e.cat === c) || DATA.jogos.some(g => g.cat === c));
+// Etiqueta da fase: «Fase regular · Série A», «Meia-final», «Final» (a série já traz a palavra «Série»)
+const serie = (gr, x) => /^s[ée]rie/i.test(gr) ? gr : `${x.grupo} ${gr}`;
+const faseTxt = (g, x) => { const f = g.fase || "Grupos"; if (f !== "Grupos") return x.fase[f] || f;
+  return [x.fase.Grupos, g.grupo ? serie(g.grupo, x) : ""].filter(Boolean).join(" · "); };
+const vencedor = g => { if (!jogado(g)) return null; return +g.tc > +g.tf ? g.casaNome : g.foraNome; };
 const jogado = g => g.estado === "Final" && n0(g.tc) !== null && n0(g.tf) !== null;
 // Regulamento, Art. 9.º: falta de comparência / abandono = 0 pontos; o estado indica a equipa em falta
 const FALTA = {"F.C. Casa":["casa","fc"], "F.C. Fora":["fora","fc"], "Abandono Casa":["casa","ab"], "Abandono Fora":["fora","ab"]};
@@ -344,7 +354,7 @@ function cartao(g, semCat){
   const f = falta(g), culpa = f ? (f[0] === "casa" ? g.casaNome : g.foraNome) : "";
   const tc = n0(g.tc), tf = n0(g.tf), tem = !f && tc !== null && tf !== null, fim = g.estado === "Final" && tem;
   const per = f ? [] : (g.pc||[]).map((x,i) => (x === "" && (g.pf||[])[i] === "") ? null : `${t().q[i]} ${x === "" ? "–" : x}-${(g.pf||[])[i] === "" ? "–" : g.pf[i]}`).filter(Boolean);
-  const fase = g.fase && g.fase !== "Grupos" ? (t().fase[g.fase] || g.fase) : (g.grupo ? `${t().grupo} ${esc(g.grupo)}` : "");
+  const fase = faseTxt(g, t());
   return `<article class="g ${g.estado === "Ao vivo" ? "live" : ""}">
     <div class="hd"><span>${semCat ? "" : `<span class="pill cat">${esc(catNome(g.cat))}</span> `}${esc(fase)}</span>
       <span>${g.hora && g.estado !== "Agendado" ? esc(g.hora) + " · " : ""}${g.campo ? esc(t().campo + " " + g.campo) + " · " : ""}${pillEstado(g)}</span></div>
@@ -354,7 +364,7 @@ function cartao(g, semCat){
     </div>
     ${per.length ? `<div class="qs">${per.map(esc).join("<span aria-hidden='true'>·</span>")}</div>` : ""}
     ${f ? `<div class="qs">${esc((f[1] === "fc" ? t().fcTxt : t().abTxt)(culpa))}</div>` : ""}
-    ${g.notas && !/^Ronda \d+$/.test(g.notas) ? `<div class="qs">${esc(g.notas)}</div>` : ""}
+    ${/^(Público|Public)\s*:/i.test(g.notas || "") ? `<div class="qs">${esc(g.notas.replace(/^(Público|Public)\s*:\s*/i, ""))}</div>` : ""}
     ${g.casaNome && g.foraNome ? `<div class="ft"><button type="button" class="share" data-share="${esc(g.id)}">${t().partilhar} ↗</button></div>` : ""}
   </article>`;
 }
@@ -366,11 +376,19 @@ function vJogos(){
     const l = js.filter(g => g.cat === c);
     if (!l.length) { out.push(`<section class="catblk" id="sec-${c}">${catHead(c, t().equipasN(DATA.equipas.filter(e => e.cat === c).length))}<p class="empty mini">${t().catSemJogos}</p></section>`); return; }
     const vivos = l.filter(g => g.estado === "Ao vivo").sort(porHora), resto = l.filter(g => g.estado !== "Ao vivo");
-    const dias = [...new Set(resto.map(g => g.data || ""))].sort((a,b) => (a===""?1:b===""?-1:a.localeCompare(b)));
     let h = `<section class="catblk" id="sec-${c}">${catHead(c, t().resumo(l.filter(terminado).length, l.length))}`;
     if (vivos.length) h += `<h3 class="dia vivo">${t().aoVivo}</h3><div class="games">${vivos.map(g => cartao(g, true)).join("")}</div>`;
-    dias.forEach(d => { const dl = resto.filter(g => (g.data||"") === d).sort(porHora);
-      h += `<h3 class="dia">${esc(fmtDia(d))}</h3><div class="games">${dl.map(g => cartao(g, true)).join("")}</div>`; });
+    const fin = resto.find(g => g.fase === "Final"), camp = fin && vencedor(fin);
+    if (camp) h += `<div class="camp">🏆 <span>${esc(c.startsWith("F") ? t().campeas : t().campeao)}</span> <b>${esc(camp)}</b></div>`;
+    ["Final", "Meia-final", "Grupos"].forEach(fa => {
+      const lf = resto.filter(g => (g.fase || "Grupos") === fa || (fa === "Grupos" && !["Final","Meia-final"].includes(g.fase)));
+      if (!lf.length) return;
+      h += `<h3 class="etapa">${esc(t().etapa[fa])}</h3>`;
+      if (fa !== "Grupos") { h += `<div class="games">${lf.sort(porHora).map(g => cartao(g, true)).join("")}</div>`; return; }
+      const ds = [...new Set(lf.map(g => g.data || ""))].sort((a,b) => (a===""?1:b===""?-1:a.localeCompare(b)));
+      ds.forEach(d => { const dl = lf.filter(g => (g.data||"") === d).sort(porHora);
+        h += `<h3 class="dia">${esc(fmtDia(d))}</h3><div class="games">${dl.map(g => cartao(g, true)).join("")}</div>`; });
+    });
     out.push(h + `</section>`);
   });
   return out.join("");
@@ -394,10 +412,15 @@ function vClass(){
       const ord = ordenar(gi, gj, S, i => nomes[i] || i, emp);
       const notas = aj.map(a => `* ${esc(nomes[a.i] || a.i)}: ${a.pts > 0 ? "+" : ""}${a.pts} pts${a.art ? ` (${esc(a.art)})` : ""}${a.motivo ? ` — ${esc(a.motivo)}` : ""}`)
         .concat(emp.size ? [esc(t().empTC)] : []);
-      out.push(`<section class="blk">${catHead(c, gr ? `${t().grupo} ${esc(gr)}` : "")}
+      out.push(`<section class="blk">${catHead(c, esc([t().fase.Grupos, gr ? serie(gr, t()) : ""].filter(Boolean).join(" · ")))}
         <div class="tblw"><table><thead><tr><th>${h.pos}</th><th class="l">${h.eq}</th><th>${h.j}</th><th>${h.v}</th><th>${h.d}</th><th>${h.pts}</th><th>${h.pm}</th><th>${h.ps}</th><th>${h.dif}</th></tr></thead>
         <tbody>${ord.map((i,k) => { const s = S[i], dif = s.pm - s.ps; return `<tr><td class="pos">${k+1}${emp.has(i) ? "=" : ""}</td><td class="l">${esc(nomes[i] || i)}</td><td>${s.j}</td><td>${s.v}</td><td>${s.d}</td><td class="pts">${s.pts}${s.aj ? "*" : ""}</td><td>${s.pm}</td><td>${s.ps}</td><td>${dif > 0 ? "+" : ""}${dif}</td></tr>`; }).join("")}</tbody></table></div>${notas.length ? `<p class="note">${notas.join("<br>")}</p>` : ""}</section>`);
     });
+    // Fase final (meias-finais e final) da categoria, por baixo da fase regular
+    const ff = DATA.jogos.filter(g => g.cat === c && ["Meia-final","Final"].includes(g.fase)).sort((a,b) => (a.fase === "Final") - (b.fase === "Final") || a.id.localeCompare(b.id));
+    if (ff.length) { const fin = ff.find(g => g.fase === "Final"), camp = fin && vencedor(fin);
+      out.push(`<section class="blk">${catHead(c, esc(t().faseFinal))}<div class="tblw"><table><tbody>${ff.map(g => { const ok = jogado(g);
+        return `<tr><td class="l">${esc(t().fase[g.fase])}</td><td class="l">${esc(g.casaNome)}</td><td>${ok ? `${g.tc}–${g.tf}` : esc(t().vs)}</td><td class="l">${esc(g.foraNome)}</td></tr>`; }).join("")}</tbody></table></div>${camp ? `<div class="camp">🏆 <span>${esc(c.startsWith("F") ? t().campeas : t().campeao)}</span> <b>${esc(camp)}</b></div>` : ""}</section>`); }
   });
   return out.join("") + `<p class="note">${t().critClass}</p>`;
 }
@@ -433,7 +456,7 @@ function vHistoria(){
 }
 function textoJogo(g){
   const x = t(), f = falta(g), tc = n0(g.tc), tf = n0(g.tf), tem = !f && tc !== null && tf !== null;
-  const fase = g.fase && g.fase !== "Grupos" ? (x.fase[g.fase] || g.fase) : (g.grupo ? `${x.grupo} ${g.grupo}` : "");
+  const fase = faseTxt(g, x);
   const cab = [catNome(g.cat), fase].filter(Boolean).join(" · ");
   let est = "";
   if (f) est = (f[1] === "fc" ? x.fcTxt : x.abTxt)(f[0] === "casa" ? g.casaNome : g.foraNome);
@@ -453,7 +476,7 @@ function contagem(){
   const x = t(), agora = new Date(), dia = 864e5;
   if (agora < INICIO) return x.faltam(Math.ceil((INICIO - agora) / dia));
   const n = Math.floor((agora - INICIO) / dia) + 1;
-  return n <= 4 ? x.diaN(n) : "";
+  return n <= 4 ? x.diaN(n) : x.fimTorneio;
 }
 let HERO = null;
 function desenhar(){
