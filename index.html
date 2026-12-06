@@ -446,7 +446,7 @@ function vEquipas(){
   cats().filter(c => !CAT || c === CAT).forEach(c => {
     const l = DATA.equipas.filter(e => e.cat === c).sort((a,b) => a.clube.localeCompare(b.clube));
     out.push(`<section class="blk">${catHead(c, t().equipasN(l.length))}
-      ${l.length ? `<div class="teamlist">${l.map(e => `<div class="tm"><span><b>${esc(e.clube)}</b><small>${esc(e.pais || "")}</small></span><span class="st ${e.estado === "confirmada" ? "ok" : "pend"}">${e.estado === "confirmada" ? t().conf : t().pend}</span></div>`).join("")}</div>` : `<p class="empty">${t().semEquipas}</p>`}</section>`);
+      ${l.length ? `<div class="teamlist">${l.map(e => `<div class="tm"><span><b>${esc(e.clube)}</b><small>${esc(e.pais || "")}</small></span></div>`).join("")}</div>` : `<p class="empty">${t().semEquipas}</p>`}</section>`);
   });
   return out.join("") || `<p class="empty">${t().semEquipas}</p>`;
 }
